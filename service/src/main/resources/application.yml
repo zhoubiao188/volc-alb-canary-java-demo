@@ -1,0 +1,19 @@
+server:
+  port: 18181
+  tomcat:
+    threads:
+      max: 200
+
+spring:
+  application:
+    name: alb-demo-service
+
+app:
+  version: v1
+  instance: blue-a
+  latency-ms: 30
+  error-rate: 0.0
+
+logging:
+  level:
+    root: INFO

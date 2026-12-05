@@ -1,0 +1,35 @@
+server:
+  port: 18100
+  tomcat:
+    threads:
+      max: 200
+
+spring:
+  application:
+    name: volc-alb-simulator
+
+alb:
+  blue-weight: 100
+  green-weight: 0
+  health-interval-ms: 1000
+  health-timeout-ms: 800
+  unhealthy-threshold: 2
+  request-timeout-ms: 3000
+  upstreams:
+    - id: blue-a
+      url: http://127.0.0.1:18181
+      group: blue
+      version: v1
+    - id: blue-b
+      url: http://127.0.0.1:18182
+      group: blue
+      version: v1
+    - id: green-a
+      url: http://127.0.0.1:18183
+      group: green
+      version: v2
+
+logging:
+  level:
+    root: INFO
+    com.example.volcengine.alb.gateway: INFO
